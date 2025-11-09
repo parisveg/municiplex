@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dksj11up1pr8f"]
+
+[ext_resource type="Script" uid="uid://c0ag2x2k4p7d" path="res://flickering_bug.gd" id="1_lnlp5"]
+[ext_resource type="Shader" uid="uid://wo6as8w3cj7x" path="res://shaders/Outline.gdshader" id="2_xre04"]
+[ext_resource type="Texture2D" uid="uid://c043y4y2dc4dr" path="res://textures/Drop.png" id="3_32o2v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rec6y"]
+shader = ExtResource("2_xre04")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 3.0
+shader_parameter/constant_width = true
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/min_value = 1.0
+shader_parameter/alpha = 0.0
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_lnlp5")
+
+[node name="Drop" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_rec6y")
+position = Vector2(817, 190)
+texture = ExtResource("3_32o2v")

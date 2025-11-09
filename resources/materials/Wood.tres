@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bgmpsw2d81c3o"]
+
+[ext_resource type="Texture2D" uid="uid://ccv4ecr1mf4k5" path="res://textures/floor/Wood.png" id="1_5cqbg"]
+
+[resource]
+albedo_texture = ExtResource("1_5cqbg")
+uv1_scale = Vector3(0.5, 0.5, 0.5)

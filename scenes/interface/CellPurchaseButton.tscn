@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://dna2ym7v8xj6t"]
+
+[ext_resource type="Script" uid="uid://xaa12rdhepdf" path="res://scripts/interface/CellPurchaseButton.gd" id="1_303in"]
+[ext_resource type="Texture2D" uid="uid://sv85o6u0rbp8" path="res://interface/ninepatch/TVBorderWhite.png" id="2_vu51m"]
+[ext_resource type="Texture2D" uid="uid://cye1dm81b03n4" path="res://interface/infrastructure/WaterFiltering.png" id="3_vs4dt"]
+[ext_resource type="Theme" uid="uid://cblsveeas1hjk" path="res://resources/MainTheme.tres" id="4_cvlai"]
+
+[node name="CellPurchaseButton" type="Control"]
+custom_minimum_size = Vector2(270, 180)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+script = ExtResource("1_303in")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." groups=["SceneTinted"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vu51m")
+draw_center = false
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_vs4dt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Button" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0.690196)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_cvlai")
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 48
+text = "$100"
+horizontal_alignment = 1
+vertical_alignment = 1

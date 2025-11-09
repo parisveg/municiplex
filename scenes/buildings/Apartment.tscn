@@ -1,0 +1,106 @@
+[gd_scene load_steps=17 format=3 uid="uid://cgs6knjw1bt0"]
+
+[ext_resource type="PackedScene" uid="uid://dsacfat08qm0r" path="res://3d/Buildings/Apartment1/Apartment.blend" id="1_us5r1"]
+[ext_resource type="Shader" uid="uid://peadtms7c4i6" path="res://shaders/SpatialOutline.gdshader" id="2_gn144"]
+[ext_resource type="Shader" uid="uid://c2u63c5ng6miu" path="res://shaders/Cel.gdshader" id="2_h6rl1"]
+[ext_resource type="Texture2D" uid="uid://c2xhhhge7ocyw" path="res://3d/Buildings/Apartment1/BrickColor.png" id="2_r1ndc"]
+[ext_resource type="Texture2D" uid="uid://sj5paw4a61v7" path="res://3d/Buildings/Apartment1/DoorAlpha.png" id="4_xkmh1"]
+[ext_resource type="Texture2D" uid="uid://b2ptknref4evw" path="res://3d/Buildings/Apartment1/WindowAlpha.png" id="5_gn144"]
+[ext_resource type="Texture2D" uid="uid://7a62m7ojiqj" path="res://3d/Buildings/Tower/TowerBricks.png" id="6_xkmh1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pss0y"]
+render_priority = 0
+shader = ExtResource("2_gn144")
+shader_parameter/color = Color(0.492536, 0.0887704, 0.0887837, 1)
+shader_parameter/thickness = 0.02
+shader_parameter/normal_thickness = 1.0
+shader_parameter/explode = 0.03
+
+[sub_resource type="Gradient" id="Gradient_c45kv"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.0559211, 0.605263, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.625597, 0.625597, 0.625597, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ik7gy"]
+gradient = SubResource("Gradient_c45kv")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gjdec"]
+render_priority = 0
+shader = ExtResource("2_h6rl1")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_r1ndc")
+shader_parameter/clamp_diffuse_to_max = false
+shader_parameter/cuts = 3
+shader_parameter/wrap = 0.0
+shader_parameter/steepness = 1.0
+shader_parameter/use_attenuation = true
+shader_parameter/use_specular = false
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 1.698
+shader_parameter/use_rim = false
+shader_parameter/rim_width = 8.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/use_ramp = false
+shader_parameter/ramp = SubResource("GradientTexture1D_ik7gy")
+shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyapq"]
+resource_name = "Door"
+next_pass = SubResource("ShaderMaterial_gjdec")
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("4_xkmh1")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.0998528, 0.0998528, 0.0998528, 1)
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pss0y"]
+resource_name = "Window"
+next_pass = SubResource("ShaderMaterial_gjdec")
+transparency = 4
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("5_gn144")
+texture_filter = 2
+
+[sub_resource type="Gradient" id="Gradient_gn144"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.0559211, 0.605263, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.625597, 0.625597, 0.625597, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gjdec"]
+gradient = SubResource("Gradient_gn144")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cyapq"]
+render_priority = 0
+shader = ExtResource("2_h6rl1")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("6_xkmh1")
+shader_parameter/clamp_diffuse_to_max = false
+shader_parameter/cuts = 3
+shader_parameter/wrap = 0.0
+shader_parameter/steepness = 1.0
+shader_parameter/use_attenuation = true
+shader_parameter/use_specular = false
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 1.698
+shader_parameter/use_rim = false
+shader_parameter/rim_width = 8.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/use_ramp = false
+shader_parameter/ramp = SubResource("GradientTexture1D_gjdec")
+shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01
+
+[node name="Apartment" instance=ExtResource("1_us5r1")]
+
+[node name="Cube" parent="." index="0"]
+material_overlay = SubResource("ShaderMaterial_pss0y")
+surface_material_override/0 = SubResource("ShaderMaterial_gjdec")
+surface_material_override/1 = SubResource("StandardMaterial3D_cyapq")
+surface_material_override/2 = SubResource("StandardMaterial3D_pss0y")
+surface_material_override/3 = SubResource("ShaderMaterial_cyapq")

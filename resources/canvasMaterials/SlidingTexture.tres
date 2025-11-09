@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://dkb857qvp2ptk"]
+
+[ext_resource type="Shader" uid="uid://c0o0mvmeelaag" path="res://shaders/TextureSlide.gdshader" id="1_rydvd"]
+[ext_resource type="Texture2D" uid="uid://b20c2pbxa7dub" path="res://interface/Dots.png" id="2_unp0p"]
+
+[resource]
+shader = ExtResource("1_rydvd")
+shader_parameter/slide_texture = ExtResource("2_unp0p")
+shader_parameter/slide_size = Vector2(7.5, 5)
+shader_parameter/speed = 1.0
+shader_parameter/slide_factor = 0.95
+shader_parameter/operation_type = 4

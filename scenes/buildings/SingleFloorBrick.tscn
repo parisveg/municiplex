@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://by0xn7lixkru4"]
+
+[ext_resource type="PackedScene" uid="uid://cqs2tqddpgonw" path="res://3d/Buildings/SingleFloorBuilding/Module.blend" id="1_yjowg"]
+[ext_resource type="Shader" uid="uid://peadtms7c4i6" path="res://shaders/SpatialOutline.gdshader" id="2_tl7vy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m4xh0"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_tl7vy")
+shader_parameter/color = Color(0.448773, 0.396177, 2.88785e-07, 1)
+shader_parameter/thickness = 0.05
+shader_parameter/normal_thickness = 1.0
+shader_parameter/explode = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edvdk"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_tl7vy")
+shader_parameter/color = Color(0.462291, 0.462291, 0.46229, 1)
+shader_parameter/thickness = 0.07
+shader_parameter/normal_thickness = 1.0
+shader_parameter/explode = 0.0
+
+[node name="Module" instance=ExtResource("1_yjowg")]
+
+[node name="Bricks" parent="." index="0"]
+material_overlay = SubResource("ShaderMaterial_m4xh0")
+
+[node name="Border" parent="." index="1"]
+material_overlay = SubResource("ShaderMaterial_edvdk")

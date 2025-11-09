@@ -1,0 +1,72 @@
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://cblsveeas1hjk"]
+
+[ext_resource type="FontFile" uid="uid://fwb667fyye66" path="res://fonts/Jersey25-Regular.ttf" id="1_jm4uc"]
+[ext_resource type="Texture2D" uid="uid://sv85o6u0rbp8" path="res://interface/ninepatch/TVBorderWhite.png" id="2_jm4uc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cn5k3"]
+texture = ExtResource("2_jm4uc")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(1, 0.8, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jm4uc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67swv"]
+texture = ExtResource("2_jm4uc")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(1, 0.666667, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x1cxy"]
+texture = ExtResource("2_jm4uc")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(1, 0.666667, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jm4uc"]
+texture = ExtResource("2_jm4uc")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(1, 0.8, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tnqe6"]
+texture = ExtResource("2_jm4uc")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(1, 0.9, 0.5, 1)
+
+[resource]
+default_font = ExtResource("1_jm4uc")
+default_font_size = 32
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(1, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(1.92523e-07, 0.507792, 0.808812, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.8, 0, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/constants/icon_max_width = 16
+Button/constants/outline_size = 16
+Button/font_sizes/font_size = 64
+Button/fonts/font = ExtResource("1_jm4uc")
+Button/styles/disabled = SubResource("StyleBoxTexture_cn5k3")
+Button/styles/focus = SubResource("StyleBoxEmpty_jm4uc")
+Button/styles/hover = SubResource("StyleBoxTexture_67swv")
+Button/styles/hover_pressed = SubResource("StyleBoxTexture_x1cxy")
+Button/styles/normal = SubResource("StyleBoxTexture_jm4uc")
+Button/styles/pressed = SubResource("StyleBoxTexture_tnqe6")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 6
+Label/font_sizes/font_size = 32
+Label/fonts/font = ExtResource("1_jm4uc")

@@ -1,0 +1,119 @@
+[gd_scene load_steps=10 format=3 uid="uid://btkimot1vtpx"]
+
+[ext_resource type="Shader" uid="uid://c0o0mvmeelaag" path="res://shaders/TextureSlide.gdshader" id="1_5mr14"]
+[ext_resource type="Texture2D" uid="uid://b20c2pbxa7dub" path="res://interface/Dots.png" id="2_eaygl"]
+[ext_resource type="Texture2D" uid="uid://cjjd6cl5n1140" path="res://interface/ninepatch/TVBorder.png" id="3_wxlv5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5mr14"]
+shader = ExtResource("1_5mr14")
+shader_parameter/slide_texture = ExtResource("2_eaygl")
+shader_parameter/slide_size = Vector2(6, 7.5)
+shader_parameter/speed = 1.0
+shader_parameter/slide_factor = 0.95
+shader_parameter/operation_type = 4
+
+[sub_resource type="Environment" id="Environment_ivq8t"]
+ambient_light_source = 2
+ambient_light_color = Color(0.60933, 0.60933, 0.60933, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ionmq"]
+bg_color = Color(0, 0, 0, 0.282353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5je5l"]
+bg_color = Color(1, 1, 1, 0.384314)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dl4o"]
+bg_color = Color(1, 0.883333, 0, 0.337255)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ivp7b"]
+
+[node name="BuildingDisplay" type="Control"]
+custom_minimum_size = Vector2(200, 256)
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -230.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = 286.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="."]
+self_modulate = Color(0, 0, 0, 1)
+material = SubResource("ShaderMaterial_5mr14")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." groups=["SceneTinted"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_wxlv5")
+draw_center = false
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 3
+
+[node name="World" type="SubViewport" parent="SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+anisotropic_filtering_level = 0
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
+size = Vector2i(66, 85)
+render_target_update_mode = 4
+
+[node name="Building" type="Node3D" parent="SubViewportContainer/World"]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/World"]
+transform = Transform3D(1, 0, 0, 0, 0.831518, 0.555498, 0, -0.555498, 0.831518, 0, 5.58822, 5.23656)
+projection = 1
+size = 5.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.74355, 4.58819, 3.00315)
+omni_range = 8.287
+omni_attenuation = 0.037
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/World"]
+environment = SubResource("Environment_ivq8t")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ionmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5je5l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7dl4o")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ivp7b")

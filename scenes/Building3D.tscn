@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://crdnmscweu7io"]
+
+[ext_resource type="Script" uid="uid://b1mrn7bbdgui" path="res://scripts/Building3D.gd" id="2_vffva"]
+[ext_resource type="Resource" uid="uid://c6kxre2tcpbd" path="res://resources/TestBuilding.tres" id="3_p2uwg"]
+[ext_resource type="Script" uid="uid://c1re27cpevy3x" path="res://scripts/PlotCells.gd" id="3_vffva"]
+[ext_resource type="Script" uid="uid://dg5wook5ff4c1" path="res://scripts/spatial/AttachmentCamera.gd" id="3_yoxi7"]
+
+[sub_resource type="Environment" id="Environment_i1rtu"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yoxi7"]
+size = Vector3(0.99, 1, 0.99)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vffva"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.286275)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p2uwg"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vffva"]
+size = Vector2(10, 10)
+
+[node name="BuildingWorld" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_i1rtu")
+
+[node name="Building3D" type="Node3D" parent="."]
+script = ExtResource("2_vffva")
+building = ExtResource("3_p2uwg")
+
+[node name="Floor" type="Node3D" parent="Building3D"]
+
+[node name="Layout" type="Node3D" parent="Building3D"]
+
+[node name="GridPicker" type="Node3D" parent="Building3D" node_paths=PackedStringArray("selection_building")]
+script = ExtResource("3_vffva")
+selection_building = NodePath("Selectiony")
+CELL_SIZE = 1
+
+[node name="Area" type="Area3D" parent="Building3D/GridPicker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Building3D/GridPicker/Area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_yoxi7")
+
+[node name="DebugCube" type="MeshInstance3D" parent="Building3D/GridPicker/Area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_vffva")
+mesh = SubResource("BoxMesh_p2uwg")
+
+[node name="Selectiony" type="Node3D" parent="Building3D/GridPicker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="DebugCube" type="MeshInstance3D" parent="Building3D/GridPicker/Selectiony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_p2uwg")
+
+[node name="Rooms" type="Node3D" parent="."]
+
+[node name="CameraPivot" type="Node3D" parent="."]
+script = ExtResource("3_yoxi7")
+mouse_sensitivity = Vector2(5, 5)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(-1, 8.74228e-08, -4.59166e-14, 4.3049e-08, 0.492424, 0.870356, 7.60889e-08, 0.870356, -0.492424, -6.42832e-13, 20.8452, -11.8939)
+projection = 1
+size = 16.0
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/Camera3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.933013, 0.258819, 0.25, -0.0991438, -0.482963, 0.87001, 0.345916, -0.836516, -0.42495, 0, 0, 0)
+
+[node name="TestFloor" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("PlaneMesh_vffva")

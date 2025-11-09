@@ -1,0 +1,1832 @@
+[gd_scene load_steps=61 format=3 uid="uid://cglk85t8dh85c"]
+
+[ext_resource type="PackedScene" uid="uid://dec0bvabsi6ro" path="res://scenes/worlds/CityWorld.tscn" id="1_7odpu"]
+[ext_resource type="Script" uid="uid://4ur2t44vojoq" path="res://scripts/CityIdle.gd" id="1_qpym2"]
+[ext_resource type="Shader" uid="uid://c0o0mvmeelaag" path="res://shaders/TextureSlide.gdshader" id="1_wmnba"]
+[ext_resource type="AudioStream" uid="uid://bgt13m6b8j62o" path="res://audio/music/CityBuilderExtended.ogg" id="2_4kfjs"]
+[ext_resource type="Texture2D" uid="uid://b20c2pbxa7dub" path="res://interface/Dots.png" id="2_wmnba"]
+[ext_resource type="Texture2D" uid="uid://cjjd6cl5n1140" path="res://interface/ninepatch/TVBorder.png" id="4_7dl4o"]
+[ext_resource type="Texture2D" uid="uid://kjmyrcjr6nt7" path="res://interface/MapTile.png" id="4_lbm42"]
+[ext_resource type="Script" uid="uid://cundjfr7uwscw" path="res://scripts/interface/CityPicker.gd" id="5_06ay4"]
+[ext_resource type="Texture2D" uid="uid://cq74xfcnvnkgx" path="res://interface/MapTileSelected1.png" id="5_884ad"]
+[ext_resource type="Script" uid="uid://c6nhnfyqg2kfr" path="res://scripts/resources/Building.gd" id="6_4kfjs"]
+[ext_resource type="Theme" uid="uid://cblsveeas1hjk" path="res://resources/MainTheme.tres" id="6_5je5l"]
+[ext_resource type="Texture2D" uid="uid://ldxmfw2620pu" path="res://interface/MapTileSelected2.png" id="6_06ay4"]
+[ext_resource type="Texture2D" uid="uid://sv85o6u0rbp8" path="res://interface/ninepatch/TVBorderWhite.png" id="6_iu3ev"]
+[ext_resource type="Resource" uid="uid://c5tu58delyjpx" path="res://resources/TestCity.tres" id="6_ivq8t"]
+[ext_resource type="Script" uid="uid://ds2c70l666s65" path="res://scripts/resources/Floor.gd" id="6_lm2u2"]
+[ext_resource type="PackedScene" uid="uid://btkimot1vtpx" path="res://scenes/interface/BuildingDisplay.tscn" id="9_xs2oa"]
+[ext_resource type="Script" uid="uid://cwu4pmvcuffsb" path="res://scripts/interface/BuildingDisplay.gd" id="10_iu3ev"]
+[ext_resource type="Texture2D" uid="uid://brhyiknssinqr" path="res://interface/icons/Coin.png" id="11_3gv7c"]
+[ext_resource type="Texture2D" uid="uid://cfph2tgc7woxh" path="res://interface/icons/Bullet.png" id="12_o7nlw"]
+[ext_resource type="PackedScene" uid="uid://b066276ct06q" path="res://scenes/interface/Alert.tscn" id="12_p2pob"]
+[ext_resource type="Texture2D" uid="uid://bwvw67asqdomr" path="res://interface/icons/Heart.png" id="13_m4eui"]
+[ext_resource type="Texture2D" uid="uid://i8lcewln4naw" path="res://interface/icons/Star.png" id="14_p2pob"]
+[ext_resource type="PackedScene" uid="uid://crdnmscweu7io" path="res://scenes/Building3D.tscn" id="17_htvud"]
+[ext_resource type="Texture2D" uid="uid://boqwuvhlskwsp" path="res://interface/icons/Eye.png" id="19_htvud"]
+[ext_resource type="Script" uid="uid://b5rd1ejwspjl" path="res://scripts/interface/InfrastructureChipTracker.gd" id="21_4sa32"]
+[ext_resource type="Script" uid="uid://es10dvq436ox" path="res://scripts/interface/InfrastructurePanel.gd" id="21_bc78d"]
+[ext_resource type="Shader" uid="uid://wo6as8w3cj7x" path="res://shaders/Outline.gdshader" id="21_dx4h6"]
+[ext_resource type="PackedScene" uid="uid://nusxlfcq3cwe" path="res://scenes/interface/ChipTracker.tscn" id="21_pm5mf"]
+[ext_resource type="Script" uid="uid://dgmgdvoak1jh5" path="res://scripts/interface/InfrastructureDisplay.gd" id="21_vg1uu"]
+[ext_resource type="Texture2D" uid="uid://dqj7wa43qiur2" path="res://interface/icons/MedicineHeart.png" id="24_pm5mf"]
+[ext_resource type="Texture2D" uid="uid://c40tbnsvb6jor" path="res://interface/icons/CardViewQuality.png" id="25_p2pob"]
+[ext_resource type="Texture2D" uid="uid://wmfjpfea5pc5" path="res://interface/Cash.png" id="28_1b3uq"]
+[ext_resource type="PackedScene" uid="uid://dna2ym7v8xj6t" path="res://scenes/interface/CellPurchaseButton.tscn" id="29_7e8ae"]
+
+[sub_resource type="Gradient" id="Gradient_7dl4o"]
+interpolation_mode = 1
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1)
+colors = PackedColorArray(0.113725, 0, 0.458824, 1, 0.14009, 0.11324, 0.21907, 1, 0.113725, 0, 0.458824, 1, 0.14009, 0.11324, 0.21907, 1, 0.113725, 0, 0.458824, 1, 0.14009, 0.11324, 0.21907, 1, 1, 0.733333, 0, 1, 0.113725, 0, 0.458824, 1, 1, 0.733333, 0, 1, 0.115, 0, 0.46, 1, 1, 0.733333, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ivp7b"]
+gradient = SubResource("Gradient_7dl4o")
+width = 1280
+height = 720
+fill_to = Vector2(1, 0.290598)
+
+[sub_resource type="Animation" id="Animation_k2pyl"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_lbm42"]
+resource_name = "default"
+length = 4.0
+loop_mode = 2
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_884ad"]
+_data = {
+&"RESET": SubResource("Animation_k2pyl"),
+&"default": SubResource("Animation_lbm42")
+}
+
+[sub_resource type="Resource" id="Resource_lm2u2"]
+script = ExtResource("6_4kfjs")
+type = 0
+grid_position = Vector2i(-1, -1)
+layout = Array[ExtResource("6_lm2u2")]([])
+current_floor = 0
+metadata/_custom_type_script = "uid://c6nhnfyqg2kfr"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iu3ev"]
+shader = ExtResource("1_wmnba")
+shader_parameter/slide_texture = ExtResource("2_wmnba")
+shader_parameter/slide_size = Vector2(5, 5)
+shader_parameter/speed = 0.4
+shader_parameter/slide_factor = 0.0
+shader_parameter/operation_type = 1
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_ivq8t"]
+frames = 2
+frame_0/texture = ExtResource("5_884ad")
+frame_1/texture = ExtResource("6_06ay4")
+frame_1/duration = 1.0
+
+[sub_resource type="Animation" id="Animation_ionmq"]
+resource_name = "EnableMenu"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainDisplay:size")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1280, 720), Vector2(480, 270)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainDisplay:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(41, 35)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainDisplay/DisplayFocusButton:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("MainDisplay/CityDisplay/SubViewportContainer:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = false
+tracks/4/path = NodePath("MainDisplay/CityDisplay/BackupDisplay:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MainDisplay/CityDisplay/SubViewportContainer:stretch_shrink")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 1]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Interface/MainPanel/BottomPanel:position")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 720), Vector2(0, 320)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WorldInterface/RightPanel:position")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1062, 0), Vector2(1280, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Interface/MainPanel/RightPanel:position")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1280, 0), Vector2(962, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WorldInterface/LeftPanel:position")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-220, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5je5l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainDisplay:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1280, 720)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainDisplay:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath("MainDisplay/DisplayFocusButton:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("MainDisplay/CityDisplay/SubViewportContainer:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = false
+tracks/4/path = NodePath("MainDisplay/CityDisplay/BackupDisplay:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Interface/MainPanel/BottomPanel:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 720)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WorldInterface/RightPanel:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1062, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Interface/MainPanel/RightPanel:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(962, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WorldInterface/LeftPanel:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7dl4o"]
+_data = {
+&"EnableMenu": SubResource("Animation_ionmq"),
+&"RESET": SubResource("Animation_5je5l")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pm5mf"]
+shader = ExtResource("21_dx4h6")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 5.0
+shader_parameter/constant_width = true
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/min_value = 0.0
+shader_parameter/alpha = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_we0cd"]
+shader = ExtResource("1_wmnba")
+shader_parameter/slide_texture = ExtResource("28_1b3uq")
+shader_parameter/slide_size = Vector2(7.5, 5)
+shader_parameter/speed = 0.2
+shader_parameter/slide_factor = 0.86
+shader_parameter/operation_type = 4
+
+[sub_resource type="Animation" id="Animation_xjw08"]
+resource_name = "EnableDisplay"
+length = 0.5
+
+[sub_resource type="Animation" id="Animation_pm5mf"]
+resource_name = "EnablePanels"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface/TopPanel:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -720), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ibalx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface/TopPanel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -720)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Infrastructure/PurchaseMenu:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -720)]
+}
+
+[sub_resource type="Animation" id="Animation_5m4jy"]
+resource_name = "EnableShop"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Infrastructure/PurchaseMenu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -720), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ibalx"]
+_data = {
+&"EnableDisplay": SubResource("Animation_xjw08"),
+&"EnablePanels": SubResource("Animation_pm5mf"),
+&"EnableShop": SubResource("Animation_5m4jy"),
+&"RESET": SubResource("Animation_ibalx")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ionmq"]
+shader = ExtResource("1_wmnba")
+shader_parameter/slide_texture = ExtResource("2_wmnba")
+shader_parameter/slide_size = Vector2(12, 7)
+shader_parameter/speed = 0.7
+shader_parameter/slide_factor = 0.19
+shader_parameter/operation_type = 4
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5je5l"]
+viewport_path = NodePath("MainDisplay/CityDisplay/SubViewportContainer/World")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ionmq"]
+bg_color = Color(0, 0, 0, 0.282353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5je5l"]
+bg_color = Color(1, 1, 1, 0.384314)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dl4o"]
+bg_color = Color(1, 0.883333, 0, 0.337255)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ivp7b"]
+
+[sub_resource type="Animation" id="Animation_p2pob"]
+resource_name = "EnableInfrastructure"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface/MainPanel:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1280, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainDisplay:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(41, 35), Vector2(-1239, 35)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Interface/InfrastructurePanel:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1280, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vg1uu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface/MainPanel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Interface/InfrastructurePanel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1280, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w4bqp"]
+_data = {
+&"EnableInfrastructure": SubResource("Animation_p2pob"),
+&"RESET": SubResource("Animation_vg1uu")
+}
+
+[node name="Idle" type="Control" node_paths=PackedStringArray("active_world", "BuildingDisplay", "MapMarker")]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_qpym2")
+tint_weight = 0.4
+active_world = NodePath("MainDisplay/CityDisplay/SubViewportContainer/World")
+BuildingDisplay = NodePath("Interface/MainPanel/RightPanel/BuildingDisplay")
+MapMarker = NodePath("Interface/MainPanel/RightPanel/Map/SelectionMarker")
+
+[node name="InterfaceBackground" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GradientRect" type="TextureRect" parent="InterfaceBackground" groups=["SceneTinted"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ivp7b")
+
+[node name="BackgroundAnimator" type="AnimationPlayer" parent="InterfaceBackground"]
+libraries = {
+&"": SubResource("AnimationLibrary_884ad")
+}
+autoplay = "default"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_4kfjs")
+autoplay = true
+
+[node name="Interface" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="Control" parent="Interface"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BottomPanel" type="Control" parent="Interface/MainPanel"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BuildingButtons" type="VBoxContainer" parent="Interface/MainPanel/BottomPanel"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -411.0
+offset_top = -357.0
+offset_right = -331.0
+offset_bottom = -37.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 40
+alignment = 2
+
+[node name="Interviews" parent="Interface/MainPanel/BottomPanel/BuildingButtons" instance=ExtResource("9_xs2oa")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("10_iu3ev")
+building = SubResource("Resource_lm2u2")
+
+[node name="Background" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Interviews" index="0"]
+self_modulate = Color(0.0143331, 0, 0.86, 1)
+material = SubResource("ShaderMaterial_iu3ev")
+
+[node name="NinePatchRect" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Interviews" index="1"]
+modulate = Color(0.921569, 0.784314, 0, 1)
+self_modulate = Color(0.921569, 0.784314, 0, 1)
+texture = ExtResource("6_iu3ev")
+
+[node name="SubViewportContainer" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Interviews" index="2"]
+stretch_shrink = 2
+
+[node name="World" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Interviews/SubViewportContainer" index="0"]
+size = Vector2i(40, 40)
+
+[node name="Label" type="Label" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Interviews"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 58.0
+offset_top = -44.0
+offset_right = 98.0
+offset_bottom = 21.0
+grow_vertical = 0
+theme = ExtResource("6_5je5l")
+theme_override_colors/font_color = Color(1, 0.833333, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "?"
+
+[node name="Infrastructure" parent="Interface/MainPanel/BottomPanel/BuildingButtons" instance=ExtResource("9_xs2oa")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("10_iu3ev")
+building = SubResource("Resource_lm2u2")
+
+[node name="Background" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Infrastructure" index="0"]
+self_modulate = Color(0.0143331, 0, 0.86, 1)
+material = SubResource("ShaderMaterial_iu3ev")
+
+[node name="NinePatchRect" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Infrastructure" index="1"]
+modulate = Color(0.921569, 0.784314, 0, 1)
+self_modulate = Color(0.921569, 0.784314, 0, 1)
+texture = ExtResource("6_iu3ev")
+
+[node name="SubViewportContainer" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Infrastructure" index="2"]
+stretch_shrink = 2
+
+[node name="World" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Infrastructure/SubViewportContainer" index="0"]
+size = Vector2i(40, 40)
+
+[node name="Label" type="Label" parent="Interface/MainPanel/BottomPanel/BuildingButtons/Infrastructure"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 58.0
+offset_top = -50.0
+offset_right = 98.0
+offset_bottom = 15.0
+grow_vertical = 0
+theme = ExtResource("6_5je5l")
+theme_override_colors/font_color = Color(1, 0.833333, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "+"
+
+[node name="BuyBuildings" parent="Interface/MainPanel/BottomPanel/BuildingButtons" instance=ExtResource("9_xs2oa")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("10_iu3ev")
+building = SubResource("Resource_lm2u2")
+
+[node name="Background" parent="Interface/MainPanel/BottomPanel/BuildingButtons/BuyBuildings" index="0"]
+self_modulate = Color(0.0143331, 0, 0.86, 1)
+material = SubResource("ShaderMaterial_iu3ev")
+
+[node name="NinePatchRect" parent="Interface/MainPanel/BottomPanel/BuildingButtons/BuyBuildings" index="1"]
+modulate = Color(0.921569, 0.784314, 0, 1)
+self_modulate = Color(0.921569, 0.784314, 0, 1)
+texture = ExtResource("6_iu3ev")
+
+[node name="SubViewportContainer" parent="Interface/MainPanel/BottomPanel/BuildingButtons/BuyBuildings" index="2"]
+stretch_shrink = 2
+
+[node name="World" parent="Interface/MainPanel/BottomPanel/BuildingButtons/BuyBuildings/SubViewportContainer" index="0"]
+size = Vector2i(40, 40)
+
+[node name="Label" type="Label" parent="Interface/MainPanel/BottomPanel/BuildingButtons/BuyBuildings"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 58.0
+offset_top = -44.0
+offset_right = 98.0
+offset_bottom = 21.0
+grow_vertical = 0
+theme = ExtResource("6_5je5l")
+theme_override_colors/font_color = Color(1, 0.833333, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "$"
+
+[node name="StatFrame" type="Control" parent="Interface/MainPanel/BottomPanel"]
+visible = false
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 133.0
+offset_right = -1016.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="Interface/MainPanel/BottomPanel/StatFrame" groups=["SceneTinted"]]
+modulate = Color(1, 0.729412, 0, 1)
+custom_minimum_size = Vector2(260, 256)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -256.0
+offset_right = 4.0
+offset_bottom = 256.0
+grow_horizontal = 0
+texture = ExtResource("6_iu3ev")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Label" type="Label" parent="Interface/MainPanel/BottomPanel/StatFrame"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 43.0
+grow_horizontal = 2
+theme = ExtResource("6_5je5l")
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="Alerts" type="VBoxContainer" parent="Interface/MainPanel/BottomPanel"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 805.0
+offset_bottom = 441.0
+grow_vertical = 2
+
+[node name="TestAlert" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert2" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert3" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert4" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert5" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert6" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert7" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert8" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert9" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TestAlert10" parent="Interface/MainPanel/BottomPanel/Alerts" instance=ExtResource("12_p2pob")]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+
+[node name="TopPanel" type="Control" parent="Interface/MainPanel"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 400.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Resources" type="VBoxContainer" parent="Interface/MainPanel/TopPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 30.0
+offset_right = 166.0
+offset_bottom = 286.0
+grow_horizontal = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Money" type="Control" parent="Interface/MainPanel/TopPanel/Resources"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="Interface/MainPanel/TopPanel/Resources/Money" groups=["SceneTinted"]]
+modulate = Color(0, 0.552, 0.69, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_iu3ev")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 22
+patch_margin_top = 22
+patch_margin_right = 22
+patch_margin_bottom = 22
+
+[node name="Label" type="Label" parent="Interface/MainPanel/TopPanel/Resources/Money"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -16.5
+offset_right = 105.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "9.1234e312"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="Interface/MainPanel/TopPanel/Resources/Money"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+grow_vertical = 2
+texture = ExtResource("11_3gv7c")
+expand_mode = 1
+
+[node name="Resources" type="Control" parent="Interface/MainPanel/TopPanel/Resources"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="Interface/MainPanel/TopPanel/Resources/Resources" groups=["SceneTinted"]]
+modulate = Color(0, 0.552, 0.69, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_iu3ev")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 22
+patch_margin_top = 22
+patch_margin_right = 22
+patch_margin_bottom = 22
+
+[node name="Label" type="Label" parent="Interface/MainPanel/TopPanel/Resources/Resources"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -16.5
+offset_right = 105.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "100%"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="Interface/MainPanel/TopPanel/Resources/Resources"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+grow_vertical = 2
+texture = ExtResource("12_o7nlw")
+expand_mode = 1
+
+[node name="Population" type="Control" parent="Interface/MainPanel/TopPanel/Resources"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="Interface/MainPanel/TopPanel/Resources/Population" groups=["SceneTinted"]]
+modulate = Color(0, 0.552, 0.69, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_iu3ev")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 22
+patch_margin_top = 22
+patch_margin_right = 22
+patch_margin_bottom = 22
+
+[node name="Label" type="Label" parent="Interface/MainPanel/TopPanel/Resources/Population"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -16.5
+offset_right = 105.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "123,490"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="Interface/MainPanel/TopPanel/Resources/Population"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+grow_vertical = 2
+texture = ExtResource("13_m4eui")
+expand_mode = 1
+
+[node name="Rating" type="Control" parent="Interface/MainPanel/TopPanel/Resources"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="Interface/MainPanel/TopPanel/Resources/Rating" groups=["SceneTinted"]]
+modulate = Color(0, 0.552, 0.69, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_iu3ev")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 22
+patch_margin_top = 22
+patch_margin_right = 22
+patch_margin_bottom = 22
+
+[node name="Label" type="Label" parent="Interface/MainPanel/TopPanel/Resources/Rating"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -16.5
+offset_right = 105.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "5/5"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="Interface/MainPanel/TopPanel/Resources/Rating"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+grow_vertical = 2
+texture = ExtResource("14_p2pob")
+expand_mode = 1
+
+[node name="RightPanel" type="Control" parent="Interface/MainPanel"]
+custom_minimum_size = Vector2(318, 720)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -318.0
+offset_bottom = 720.0
+grow_horizontal = 0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Interface/MainPanel/RightPanel" groups=["SceneTinted"]]
+modulate = Color(0.589096, 0.589096, 0.589096, 1)
+custom_minimum_size = Vector2(260, 450)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -265.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 455.0
+grow_horizontal = 0
+texture = ExtResource("6_iu3ev")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="BuildingDisplay" parent="Interface/MainPanel/RightPanel" instance=ExtResource("9_xs2oa")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.27673
+anchor_top = 0.0416667
+anchor_right = 0.90566
+anchor_bottom = 0.397222
+offset_left = -5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_iu3ev")
+
+[node name="BuildingOptions" type="VBoxContainer" parent="Interface/MainPanel/RightPanel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -146.0
+offset_top = -50.0
+offset_right = -12.0
+offset_bottom = 84.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Inspect" type="Button" parent="Interface/MainPanel/RightPanel/BuildingOptions"]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Inspect"
+
+[node name="Upgrade" type="Button" parent="Interface/MainPanel/RightPanel/BuildingOptions"]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Upgrade"
+
+[node name="Map" type="TextureRect" parent="Interface/MainPanel/RightPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -46.0
+offset_right = 88.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lbm42")
+stretch_mode = 1
+script = ExtResource("5_06ay4")
+city = ExtResource("6_ivq8t")
+
+[node name="OcuppiedTiles" type="Control" parent="Interface/MainPanel/RightPanel/Map"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SelectionMarker" type="TextureRect" parent="Interface/MainPanel/RightPanel/Map"]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("AnimatedTexture_ivq8t")
+stretch_mode = 1
+
+[node name="MainPanelController" type="AnimationPlayer" parent="Interface/MainPanel"]
+root_node = NodePath("../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_7dl4o")
+}
+autoplay = "RESET"
+
+[node name="AnimTest" type="Timer" parent="Interface/MainPanel/MainPanelController"]
+wait_time = 5.0
+one_shot = true
+
+[node name="InfrastructurePanel" type="Control" parent="Interface" node_paths=PackedStringArray("Controller")]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1280.0
+offset_right = 1280.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("21_bc78d")
+Controller = NodePath("InfrastructureController")
+
+[node name="SidePanel" type="Control" parent="Interface/InfrastructurePanel"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Interface/InfrastructurePanel/SidePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.359069, 0.359069, 0.359069, 1)
+
+[node name="Back" type="Button" parent="Interface/InfrastructurePanel/SidePanel"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -70.0
+offset_right = 32.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("6_5je5l")
+theme_override_font_sizes/font_size = 38
+text = "<"
+
+[node name="InfrastuctureInfo" type="VBoxContainer" parent="Interface/InfrastructurePanel/SidePanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/separation = 8
+
+[node name="WaterChipTracker" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo" instance=ExtResource("21_pm5mf")]
+layout_mode = 2
+
+[node name="WaterChipTracker2" type="Control" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("21_4sa32")
+category = 1
+
+[node name="TextureRect" type="TextureRect" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker2"]
+material = SubResource("ShaderMaterial_pm5mf")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture = ExtResource("6_iu3ev")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker2"]
+custom_minimum_size = Vector2(120, 80)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -40.0
+offset_right = -5.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "12000000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="WaterChipTracker3" type="Control" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("21_4sa32")
+category = 2
+
+[node name="TextureRect" type="TextureRect" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker3"]
+material = SubResource("ShaderMaterial_pm5mf")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture = ExtResource("6_iu3ev")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker3"]
+custom_minimum_size = Vector2(120, 80)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -40.0
+offset_right = -5.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "12000000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="WaterChipTracker4" type="Control" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("21_4sa32")
+category = 3
+
+[node name="TextureRect" type="TextureRect" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker4"]
+material = SubResource("ShaderMaterial_pm5mf")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture = ExtResource("24_pm5mf")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker4"]
+custom_minimum_size = Vector2(120, 80)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -40.0
+offset_right = -5.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "12000000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="WaterChipTracker5" type="Control" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("21_4sa32")
+category = 4
+
+[node name="TextureRect" type="TextureRect" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker5"]
+material = SubResource("ShaderMaterial_pm5mf")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture = ExtResource("6_iu3ev")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/WaterChipTracker5"]
+custom_minimum_size = Vector2(120, 80)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -40.0
+offset_right = -5.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_5je5l")
+text = "12000000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo"]
+layout_mode = 2
+theme = ExtResource("6_5je5l")
+text = "+"
+
+[node name="Infrastructure" type="Control" parent="Interface/InfrastructurePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Interface/InfrastructurePanel/Infrastructure"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="Interface/InfrastructurePanel/Infrastructure/ScrollContainer" node_paths=PackedStringArray("Display", "Controller", "ChipTracker")]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 4
+script = ExtResource("21_vg1uu")
+Display = NodePath("../../../InfrastructureDisplay")
+Controller = NodePath("../../../InfrastructureController")
+ChipTracker = NodePath("../../../Interface/TopPanel/AnyChipTracker")
+
+[node name="PurchaseMenu" type="Control" parent="Interface/InfrastructurePanel/Infrastructure"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -720.0
+offset_bottom = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Interface/InfrastructurePanel/Infrastructure/PurchaseMenu"]
+material = SubResource("ShaderMaterial_we0cd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38, 0.38, 0.38, 1)
+
+[node name="GridContainer" type="HBoxContainer" parent="Interface/InfrastructurePanel/Infrastructure/PurchaseMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0148148
+anchor_top = 0.375
+anchor_right = 1.0
+anchor_bottom = 0.625
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CellPurchaseButton" parent="Interface/InfrastructurePanel/Infrastructure/PurchaseMenu/GridContainer" instance=ExtResource("29_7e8ae")]
+layout_mode = 2
+
+[node name="CellPurchaseButton2" parent="Interface/InfrastructurePanel/Infrastructure/PurchaseMenu/GridContainer" instance=ExtResource("29_7e8ae")]
+layout_mode = 2
+type = 4
+
+[node name="CellPurchaseButton3" parent="Interface/InfrastructurePanel/Infrastructure/PurchaseMenu/GridContainer" instance=ExtResource("29_7e8ae")]
+layout_mode = 2
+type = 3
+
+[node name="InfrastructureDisplay" type="TextureRect" parent="Interface/InfrastructurePanel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="InfrastructureController" type="AnimationPlayer" parent="Interface/InfrastructurePanel"]
+libraries = {
+&"": SubResource("AnimationLibrary_ibalx")
+}
+
+[node name="Interface" type="Control" parent="Interface/InfrastructurePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopPanel" type="Control" parent="Interface/InfrastructurePanel/Interface"]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -720.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="Interface/InfrastructurePanel/Interface/TopPanel"]
+self_modulate = Color(1, 1, 1, 0.52549)
+layout_mode = 1
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 368.0
+offset_bottom = 38.0
+theme = ExtResource("6_5je5l")
+text = "Presione \"esc\" para regresar"
+
+[node name="AnyChipTracker" parent="Interface/InfrastructurePanel/Interface/TopPanel" instance=ExtResource("21_pm5mf")]
+layout_mode = 2
+offset_left = 1080.0
+offset_top = 84.0
+offset_right = 1280.0
+offset_bottom = 164.0
+
+[node name="RightPanel" type="Control" parent="Interface/InfrastructurePanel/Interface"]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="MainDisplay" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BuildingDisplay" type="Control" parent="MainDisplay"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="MainDisplay/BuildingDisplay"]
+self_modulate = Color(0.1776, 0.176, 0.2, 1)
+material = SubResource("ShaderMaterial_ionmq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MainDisplay/BuildingDisplay" groups=["SceneTinted"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_7dl4o")
+draw_center = false
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MainDisplay/BuildingDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 3
+
+[node name="World" type="SubViewport" parent="MainDisplay/BuildingDisplay/SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+anisotropic_filtering_level = 0
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
+size = Vector2i(426, 240)
+render_target_update_mode = 0
+
+[node name="BuildingContainer" parent="MainDisplay/BuildingDisplay/SubViewportContainer/World" instance=ExtResource("17_htvud")]
+
+[node name="BackupDisplay" type="TextureRect" parent="MainDisplay/BuildingDisplay"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ViewportTexture_5je5l")
+expand_mode = 2
+
+[node name="CityDisplay" type="Control" parent="MainDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="MainDisplay/CityDisplay" groups=["SkyTinted"]]
+self_modulate = Color(0, 1, 0.866667, 1)
+material = SubResource("ShaderMaterial_ionmq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MainDisplay/CityDisplay" groups=["SceneTinted"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_7dl4o")
+draw_center = false
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MainDisplay/CityDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="World" type="SubViewport" parent="MainDisplay/CityDisplay/SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+anisotropic_filtering_level = 0
+canvas_item_default_texture_filter = 0
+physics_object_picking = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="CityContainer" parent="MainDisplay/CityDisplay/SubViewportContainer/World" instance=ExtResource("1_7odpu")]
+
+[node name="BackupDisplay" type="TextureRect" parent="MainDisplay/CityDisplay"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ViewportTexture_5je5l")
+expand_mode = 2
+
+[node name="DisplayFocusButton" type="Button" parent="MainDisplay"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ionmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5je5l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7dl4o")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ivp7b")
+
+[node name="WorldInterface" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RightPanel" type="Control" parent="WorldInterface"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -218.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ButtonBox" type="VBoxContainer" parent="WorldInterface/RightPanel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -69.0
+offset_top = -350.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+
+[node name="Build" type="Button" parent="WorldInterface/RightPanel/ButtonBox"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("6_5je5l")
+theme_override_constants/icon_max_width = 0
+theme_override_font_sizes/font_size = 32
+icon = ExtResource("5_884ad")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Menu" type="Button" parent="WorldInterface/RightPanel/ButtonBox"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("6_5je5l")
+theme_override_constants/icon_max_width = 0
+theme_override_font_sizes/font_size = 32
+icon = ExtResource("19_htvud")
+icon_alignment = 1
+expand_icon = true
+
+[node name="LeftPanel" type="Control" parent="WorldInterface"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 220.0
+grow_vertical = 2
+
+[node name="Zoom" type="Control" parent="WorldInterface/LeftPanel"]
+custom_minimum_size = Vector2(100, 300)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+grow_vertical = 2
+
+[node name="VScrollBar" type="VScrollBar" parent="WorldInterface/LeftPanel/Zoom"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = 0.5
+max_value = 2.1
+page = 0.1
+value = 1.0
+
+[node name="ZoomIn" type="Label" parent="WorldInterface/LeftPanel/Zoom"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -64.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("6_5je5l")
+theme_override_font_sizes/font_size = 64
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="WorldInterface/LeftPanel/Zoom/ZoomIn"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = -3.0
+offset_right = 89.0
+offset_bottom = 61.0
+texture = ExtResource("25_p2pob")
+expand_mode = 1
+
+[node name="ZoomOut" type="Label" parent="WorldInterface/LeftPanel/Zoom"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("6_5je5l")
+theme_override_font_sizes/font_size = 64
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect2" type="TextureRect" parent="WorldInterface/LeftPanel/Zoom/ZoomOut"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 26.0
+offset_top = 3.0
+offset_right = 90.0
+offset_bottom = 67.0
+texture = ExtResource("25_p2pob")
+expand_mode = 1
+
+[node name="MenuController" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_w4bqp")
+}
+autoplay = "RESET"
+
+[connection signal="pressed" from="Interface/MainPanel/BottomPanel/BuildingButtons/Infrastructure/Button" to="MenuController" method="play" binds= ["EnableInfrastructure"]]
+[connection signal="selected_building_changed" from="Interface/MainPanel/RightPanel/Map" to="." method="update_building_display"]
+[connection signal="timeout" from="Interface/MainPanel/MainPanelController/AnimTest" to="Interface/MainPanel/MainPanelController" method="play" binds= ["EnableMenu"]]
+[connection signal="pressed" from="Interface/InfrastructurePanel/SidePanel/Back" to="MenuController" method="play_backwards" binds= ["EnableInfrastructure"]]
+[connection signal="pressed" from="Interface/InfrastructurePanel/SidePanel/InfrastuctureInfo/Buy" to="Interface/InfrastructurePanel" method="toggle_shop"]
+[connection signal="pressed" from="MainDisplay/DisplayFocusButton" to="Interface/MainPanel/MainPanelController" method="play_backwards" binds= ["EnableMenu"]]
+[connection signal="pressed" from="WorldInterface/RightPanel/ButtonBox/Build" to="Interface/MainPanel/MainPanelController" method="play" binds= ["EnableMenu"]]
+[connection signal="pressed" from="WorldInterface/RightPanel/ButtonBox/Menu" to="Interface/MainPanel/MainPanelController" method="play" binds= ["EnableMenu"]]
+
+[editable path="Interface/MainPanel/BottomPanel/BuildingButtons/Interviews"]
+[editable path="Interface/MainPanel/BottomPanel/BuildingButtons/Infrastructure"]
+[editable path="Interface/MainPanel/BottomPanel/BuildingButtons/BuyBuildings"]
+[editable path="MainDisplay/BuildingDisplay/SubViewportContainer/World/BuildingContainer"]
+[editable path="MainDisplay/CityDisplay/SubViewportContainer/World/CityContainer"]
+[editable path="MainDisplay/CityDisplay/SubViewportContainer/World/CityContainer/Buildings/Tower"]
+[editable path="MainDisplay/CityDisplay/SubViewportContainer/World/CityContainer/Buildings/Apartment"]

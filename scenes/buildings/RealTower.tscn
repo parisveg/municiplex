@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://c5d6dhpl4qieb"]
+
+[ext_resource type="PackedScene" uid="uid://wcx71sq1yrff" path="res://3d/Buildings/Tower/Tower.blend" id="1_dego1"]
+[ext_resource type="Shader" uid="uid://peadtms7c4i6" path="res://shaders/SpatialOutline.gdshader" id="2_avjaj"]
+[ext_resource type="Shader" uid="uid://c2u63c5ng6miu" path="res://shaders/Cel.gdshader" id="2_uwp85"]
+[ext_resource type="Texture2D" uid="uid://7a62m7ojiqj" path="res://3d/Buildings/Tower/TowerBricks.png" id="3_avjaj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_avjaj"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_avjaj")
+shader_parameter/color = Color(0.47, 0.47, 0.47, 1)
+shader_parameter/thickness = 0.01
+shader_parameter/normal_thickness = 1.0
+shader_parameter/explode = 0.05
+
+[sub_resource type="Gradient" id="Gradient_gn144"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.0559211, 0.605263, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.625597, 0.625597, 0.625597, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gjdec"]
+gradient = SubResource("Gradient_gn144")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clmmw"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_avjaj")
+shader = ExtResource("2_uwp85")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("3_avjaj")
+shader_parameter/clamp_diffuse_to_max = false
+shader_parameter/cuts = 3
+shader_parameter/wrap = 0.0
+shader_parameter/steepness = 1.0
+shader_parameter/use_attenuation = true
+shader_parameter/use_specular = false
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 1.698
+shader_parameter/use_rim = false
+shader_parameter/rim_width = 8.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/use_ramp = false
+shader_parameter/ramp = SubResource("GradientTexture1D_gjdec")
+shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01
+
+[node name="Tower" instance=ExtResource("1_dego1")]
+
+[node name="Cylinder" parent="." index="0"]
+material_override = SubResource("ShaderMaterial_clmmw")

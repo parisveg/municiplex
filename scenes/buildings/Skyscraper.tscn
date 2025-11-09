@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cd267vucbttmi"]
+
+[ext_resource type="PackedScene" uid="uid://dp60pepvvgcv7" path="res://3d/Buildings/Skyscraper/Skyscraper.blend" id="1_twebs"]
+[ext_resource type="Shader" uid="uid://peadtms7c4i6" path="res://shaders/SpatialOutline.gdshader" id="2_14sei"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7rwtb"]
+render_priority = 0
+shader = ExtResource("2_14sei")
+shader_parameter/color = Color(0.0516993, 0.14573, 0.238696, 1)
+shader_parameter/thickness = 0.02
+shader_parameter/normal_thickness = 1.0
+shader_parameter/explode = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_twebs"]
+resource_name = "Material.001"
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0, 0.79746, 0.906399, 1)
+
+[node name="Skyscraper" instance=ExtResource("1_twebs")]
+
+[node name="Frame" parent="." index="0"]
+material_overlay = SubResource("ShaderMaterial_7rwtb")
+
+[node name="Cube_001" parent="." index="2"]
+material_override = SubResource("StandardMaterial3D_twebs")
+material_overlay = SubResource("ShaderMaterial_7rwtb")
+
+[node name="Cone" parent="." index="3"]
+material_overlay = SubResource("ShaderMaterial_7rwtb")

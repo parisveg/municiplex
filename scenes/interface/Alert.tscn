@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://b066276ct06q"]
+
+[ext_resource type="Texture2D" uid="uid://sv85o6u0rbp8" path="res://interface/ninepatch/TVBorderWhite.png" id="1_bsseb"]
+[ext_resource type="Theme" uid="uid://cblsveeas1hjk" path="res://resources/MainTheme.tres" id="1_trh0u"]
+[ext_resource type="Texture2D" uid="uid://barblsuaehxcc" path="res://interface/icons/Question.png" id="2_yvgil"]
+
+[node name="Alert" type="Control"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="." groups=["SceneTinted"]]
+modulate = Color(0.57, 0.35055, 0.171, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bsseb")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 22
+patch_margin_top = 22
+patch_margin_right = 22
+patch_margin_bottom = 22
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 70.0
+offset_bottom = -10.0
+grow_vertical = 2
+texture = ExtResource("2_yvgil")
+expand_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_trh0u")
+text = "Kazakhstan ogazhran nabomboroki. Kazakhstan ogazhran nabomboroki. Kazakhstan ogazhran nabomboroki. Kazakhstan ogazhran nabomboroki."
+scroll_following = true
+context_menu_enabled = true

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="City" load_steps=10 format=3 uid="uid://c5tu58delyjpx"]
+
+[ext_resource type="Script" uid="uid://dj410efrve201" path="res://scripts/resources/City.gd" id="1_l71ai"]
+[ext_resource type="Script" uid="uid://c6nhnfyqg2kfr" path="res://scripts/resources/Building.gd" id="1_p1uq6"]
+[ext_resource type="Script" uid="uid://ds2c70l666s65" path="res://scripts/resources/Floor.gd" id="2_ktxcq"]
+
+[sub_resource type="Resource" id="Resource_ktxcq"]
+script = ExtResource("1_p1uq6")
+type = 0
+grid_position = Vector2i(2, 2)
+layout = Array[ExtResource("2_ktxcq")]([])
+current_floor = 0
+metadata/_custom_type_script = "uid://c6nhnfyqg2kfr"
+
+[sub_resource type="Resource" id="Resource_p1uq6"]
+script = ExtResource("1_p1uq6")
+type = 0
+grid_position = Vector2i(1, 1)
+layout = Array[ExtResource("2_ktxcq")]([])
+current_floor = 0
+metadata/_custom_type_script = "uid://c6nhnfyqg2kfr"
+
+[sub_resource type="Resource" id="Resource_b4i2u"]
+script = ExtResource("1_p1uq6")
+type = 2
+grid_position = Vector2i(1, 2)
+layout = Array[ExtResource("2_ktxcq")]([])
+current_floor = 0
+metadata/_custom_type_script = "uid://c6nhnfyqg2kfr"
+
+[sub_resource type="Resource" id="Resource_a36d6"]
+script = ExtResource("1_p1uq6")
+type = 2
+grid_position = Vector2i(2, 1)
+layout = Array[ExtResource("2_ktxcq")]([])
+current_floor = 0
+metadata/_custom_type_script = "uid://c6nhnfyqg2kfr"
+
+[sub_resource type="Resource" id="Resource_40kbm"]
+script = ExtResource("1_p1uq6")
+type = 1
+grid_position = Vector2i(3, 3)
+layout = Array[ExtResource("2_ktxcq")]([])
+current_floor = 0
+metadata/_custom_type_script = "uid://c6nhnfyqg2kfr"
+
+[sub_resource type="Resource" id="Resource_pefut"]
+script = ExtResource("1_p1uq6")
+type = 3
+grid_position = Vector2i(0, 1)
+layout = Array[ExtResource("2_ktxcq")]([])
+current_floor = 0
+metadata/_custom_type_script = "uid://c6nhnfyqg2kfr"
+
+[resource]
+script = ExtResource("1_l71ai")
+buildings = Array[ExtResource("1_p1uq6")]([SubResource("Resource_ktxcq"), SubResource("Resource_p1uq6"), SubResource("Resource_b4i2u"), SubResource("Resource_a36d6"), SubResource("Resource_40kbm"), SubResource("Resource_pefut")])
+size = 4
+metadata/_custom_type_script = "uid://dj410efrve201"
